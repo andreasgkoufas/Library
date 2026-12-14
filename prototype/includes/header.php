@@ -1,11 +1,7 @@
 <?php
 /**
- * Κοινή κεφαλίδα των δημόσιων σελίδων (αρχική, σύνδεση, εγγραφή).
- *
- * Μεταβλητές που μπορεί να ορίσει η σελίδα πριν το include:
- *   $pageTitle  string  Τίτλος της σελίδας
- *   $extraHead  string  Επιπλέον στοιχεία για το <head> (π.χ. CSS του Leaflet)
- *   $extraJs    array   Επιπλέον αρχεία JavaScript
+ * Κεφαλίδα των δημόσιων σελίδων.
+ * Προαιρετικά: $pageTitle, $extraHead (για το <head>), $extraJs (αρχεία JS).
  */
 if (!defined('APP_RUNNING')) { http_response_code(403); exit('Forbidden Action'); }
 

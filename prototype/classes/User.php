@@ -1,10 +1,7 @@
 <?php
 /**
- * Class User
- *
- * Μοντέλο για τον πίνακα users. Περιέχει όλα τα ερωτήματα (queries)
- * που αφορούν χρήστες. Όλα τα ερωτήματα είναι prepared statements
- * για προστασία από SQL injection.
+ * Ερωτήματα για τον πίνακα users.
+ * Όλα είναι prepared statements για προστασία από SQL injection.
  */
 class User
 {
@@ -20,8 +17,6 @@ class User
     }
 
     /**
-     * Αναζητά χρήστη με βάση το email.
-     *
      * @param string $email
      * @return array|null Τα στοιχεία του χρήστη ή null αν δεν βρεθεί
      */
@@ -39,8 +34,6 @@ class User
     }
 
     /**
-     * Ελέγχει αν υπάρχει ήδη το username.
-     *
      * @param string $username
      * @return bool
      */
@@ -52,8 +45,6 @@ class User
     }
 
     /**
-     * Ελέγχει αν υπάρχει ήδη το email.
-     *
      * @param string $email
      * @return bool
      */
@@ -65,7 +56,7 @@ class User
     }
 
     /**
-     * Δημιουργεί νέο χρήστη. Ο κωδικός αποθηκεύεται ΜΟΝΟ ως hash.
+     * Δημιουργεί νέο χρήστη. Ο κωδικός αποθηκεύεται μόνο ως hash.
      *
      * @param string $username
      * @param string $email

@@ -1,9 +1,6 @@
 <?php
 /**
  * Σελίδα σύνδεσης χρήστη.
- *
- * Ελέγχει email και password, και σε επιτυχία δημιουργεί session
- * με user_id, username, role_id και μεταφέρει τον χρήστη στο dashboard.
  */
 require_once __DIR__ . '/includes/bootstrap.php';
 

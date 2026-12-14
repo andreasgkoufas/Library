@@ -1,23 +1,18 @@
 <?php
 /**
  * Σελίδα εγγραφής χρήστη.
- *
- * GET  : εμφανίζει τη φόρμα.
- * POST : ελέγχει τα δεδομένα στον server και, αν είναι σωστά,
- *        δημιουργεί τον χρήστη με τον ρόλο που αντιστοιχεί στον ειδικό κωδικό.
  */
 require_once __DIR__ . '/includes/bootstrap.php';
 
-// Αν ο χρήστης είναι ήδη συνδεδεμένος, δεν χρειάζεται εγγραφή
 if (Auth::isLoggedIn()) {
     redirect('dashboard.php');
 }
 
 $errors = [];
-$old = ['username' => '', 'email' => '', 'role' => ''];   // τιμές για επαναφόρτωση της φόρμας
+$old = ['username' => '', 'email' => '', 'role' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Συλλογή δεδομένων (τα passwords δεν γίνονται trim)
+    // Τα passwords δεν γίνονται trim
     $data = [
         'username'          => trim($_POST['username'] ?? ''),
         'email'             => trim($_POST['email'] ?? ''),
@@ -28,10 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ];
     $old = ['username' => $data['username'], 'email' => $data['email'], 'role' => $data['role']];
 
-    // 1. Έλεγχος εγκυρότητας πεδίων
     $errors = Validator::validateRegistration($data);
 
-    // 2. Έλεγχος μοναδικότητας στη βάση
     if (empty($errors)) {
         $userModel = new User(Database::getConnection());
 
@@ -42,7 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors['email'] = 'Υπάρχει ήδη λογαριασμός με αυτό το email.';
         }
 
-        // 3. Δημιουργία χρήστη με τον αντίστοιχο ρόλο
         if (empty($errors)) {
             $userModel->create($data['username'], $data['email'], $data['password'], ROLE_OPTIONS[$data['role']]);
             redirect('login.php?registered=1');
@@ -55,8 +47,7 @@ $extraJs = ['assets/js/validation.js'];
 require __DIR__ . '/includes/header.php';
 
 /**
- * Εμφανίζει το μήνυμα σφάλματος ενός πεδίου (αν υπάρχει).
- * Το ίδιο στοιχείο χρησιμοποιείται και από τη JavaScript.
+ * Μήνυμα σφάλματος πεδίου (το ίδιο στοιχείο το ενημερώνει και η JavaScript).
  */
 $fieldError = fn(string $field): string =>
     '<p class="field-error" id="' . $field . '-error" aria-live="polite">' . e($errors[$field] ?? '') . '</p>';

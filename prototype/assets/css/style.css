@@ -1,11 +1,6 @@
-/* =====================================================================
-   style.css - Δημοτική Βιβλιοθήκη Ραφήνας - Πικερμίου
-   Θέμα: ζεστά χρώματα (κρεμ / κεραμιδί), στρογγυλεμένες κάρτες.
-   Σχεδιασμός mobile-first: τα βασικά στυλ αφορούν κινητό και τα
-   media queries στο τέλος προσαρμόζουν τη διάταξη για tablet/υπολογιστή.
-   ===================================================================== */
+/* Δημοτική Βιβλιοθήκη Ραφήνας - Πικερμίου. Mobile-first. */
 
-/* ---------- Μεταβλητές χρωμάτων και μεγεθών ---------- */
+/* Μεταβλητές */
 :root {
     --cream: #FAEEDA;
     --cream-dark: #F3DFC0;
@@ -30,7 +25,7 @@
     --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* ---------- Βασικά ---------- */
+/* Βασικά */
 *,
 *::before,
 *::after {
@@ -74,9 +69,9 @@ h3 { font-size: 1.15rem; }
 }
 
 .muted { color: var(--muted); }
-.nowrap { white-space: nowrap; }  /* κρατά μαζί λέξεις που δεν πρέπει να σπάσουν σε δύο γραμμές */
+.nowrap { white-space: nowrap; }
 
-/* ---------- Κουμπιά ---------- */
+/* Κουμπιά */
 .btn {
     display: inline-block;
     padding: 0.55rem 1.2rem;
@@ -109,7 +104,7 @@ h3 { font-size: 1.15rem; }
 .btn-lg { padding: 0.8rem 1.6rem; font-size: 1.05rem; }
 .btn-block { display: block; width: 100%; }
 
-/* ---------- Κεφαλίδα και μενού ---------- */
+/* Κεφαλίδα και μενού */
 .site-header {
     background: var(--cream);
     position: sticky;
@@ -140,7 +135,7 @@ h3 { font-size: 1.15rem; }
 .brand strong { color: var(--brown); font-size: 1rem; }
 .brand-logo { border-radius: 50%; }
 
-/* Κουμπί ☰ (εμφανίζεται μόνο σε μικρές οθόνες) */
+/* Κουμπί ☰ */
 .nav-toggle {
     display: flex;
     flex-direction: column;
@@ -188,7 +183,7 @@ h3 { font-size: 1.15rem; }
 
 .main-nav a:not(.btn):hover { background: var(--white); }
 
-/* ---------- Ενότητες αρχικής σελίδας ---------- */
+/* Ενότητες αρχικής σελίδας */
 .section { padding: 3rem 0; }
 .section-alt { background: var(--cream-dark); }
 
@@ -289,7 +284,7 @@ h3 { font-size: 1.15rem; }
     color: var(--muted);
 }
 
-/* ---------- Υποσέλιδο ---------- */
+/* Υποσέλιδο */
 .site-footer {
     background: var(--brown);
     color: var(--cream);
@@ -300,7 +295,7 @@ h3 { font-size: 1.15rem; }
 .site-footer p { margin: 0.25rem 0 0; }
 .footer-inner { display: grid; gap: 0.75rem; }
 
-/* ---------- Φόρμες ---------- */
+/* Φόρμες */
 .auth-section { padding: 2rem 0 3rem; }
 
 .auth-card {
@@ -392,7 +387,7 @@ input.invalid { border-color: var(--red); background: var(--red-light); }
 
 .auth-switch { text-align: center; margin: 1.25rem 0 0; }
 
-/* ---------- Μηνύματα ---------- */
+/* Μηνύματα */
 .alert {
     padding: 0.75rem 1rem;
     border-radius: var(--radius-sm);
@@ -404,7 +399,7 @@ input.invalid { border-color: var(--red); background: var(--red-light); }
 .alert-success { background: var(--green-light); color: var(--green); }
 .alert-info    { background: var(--blue-light);  color: var(--blue); }
 
-/* ---------- Dashboard ---------- */
+/* Dashboard */
 .dashboard { min-height: 100vh; }
 
 .sidebar {
@@ -542,9 +537,7 @@ input.invalid { border-color: var(--red); background: var(--red-light); }
 
 .message-error h2 { color: var(--red); }
 
-/* =====================================================================
-   Responsive: tablet (>= 700px)
-   ===================================================================== */
+/* Tablet */
 @media (min-width: 700px) {
     h1 { font-size: 2.3rem; }
 
@@ -554,11 +547,8 @@ input.invalid { border-color: var(--red); background: var(--red-light); }
     .auth-card { padding: 2.25rem 2.5rem; }
 }
 
-/* =====================================================================
-   Responsive: υπολογιστής (>= 960px)
-   ===================================================================== */
+/* Υπολογιστής */
 @media (min-width: 960px) {
-    /* Το μενού εμφανίζεται πάντα σε μία γραμμή και κρύβεται το ☰ */
     .site-header .nav-toggle { display: none; }
 
     .site-header .main-nav {
@@ -575,7 +565,7 @@ input.invalid { border-color: var(--red); background: var(--red-light); }
     .two-col-map { grid-template-columns: 1fr 1.4fr; }
     .map { height: 400px; }
 
-    /* Dashboard: σταθερό πλαϊνό μενού αριστερά */
+    /* Dashboard: σταθερό πλαϊνό μενού */
     .dashboard {
         display: grid;
         grid-template-columns: 260px 1fr;

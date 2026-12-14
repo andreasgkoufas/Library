@@ -1,13 +1,12 @@
 <?php
 /**
  * Δημόσια αρχική σελίδα της βιβλιοθήκης.
- * Πληροφορίες (κείμενο, εικόνες), χάρτης με τη θέση και επιλογές Σύνδεσης/Εγγραφής.
  */
 require_once __DIR__ . '/includes/bootstrap.php';
 
 $pageTitle = 'Αρχική';
 
-// Leaflet.js (εξωτερική βιβλιοθήκη JavaScript για τον χάρτη) από CDN
+// Leaflet.js από CDN για τον χάρτη
 $extraHead = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">'
            . '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>';
 $extraJs = ['assets/js/map.js'];
@@ -15,7 +14,6 @@ $extraJs = ['assets/js/map.js'];
 require __DIR__ . '/includes/header.php';
 ?>
 
-<!-- Κεντρική ενότητα (hero) -->
 <section class="hero">
     <div class="container hero-inner">
         <div class="hero-card">
@@ -39,7 +37,6 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<!-- Η βιβλιοθήκη -->
 <section id="about" class="section">
     <div class="container two-col">
         <div>
@@ -61,7 +58,6 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<!-- Υπηρεσίες -->
 <section id="services" class="section section-alt">
     <div class="container">
         <h2>Τι προσφέρουμε</h2>
@@ -85,7 +81,6 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<!-- Ωράριο και χάρτης -->
 <section id="location" class="section">
     <div class="container two-col two-col-map">
         <div>
@@ -99,7 +94,7 @@ require __DIR__ . '/includes/header.php';
                 <tr><th>Κυριακή</th><td>Κλειστά</td></tr>
             </table>
         </div>
-        <!-- Ο χάρτης φορτώνεται από το assets/js/map.js. Οι συντεταγμένες έρχονται από το config.php -->
+        <!-- Οι συντεταγμένες έρχονται από το config.php -->
         <div id="library-map" class="map"
              data-lat="<?= e((string) LIBRARY_LAT) ?>"
              data-lng="<?= e((string) LIBRARY_LNG) ?>"

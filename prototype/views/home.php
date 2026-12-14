@@ -1,7 +1,6 @@
 <?php
 /**
  * Αρχική σελίδα του dashboard (κοινή για όλους τους ρόλους).
- * Εμφανίζει καλωσόρισμα και συντομεύσεις προς τις σελίδες του ρόλου.
  */
 if (!defined('APP_RUNNING')) { http_response_code(403); exit('Forbidden Action'); }
 ?>

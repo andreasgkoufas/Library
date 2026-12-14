@@ -1,18 +1,13 @@
 <?php
 /**
- * Class Validator
- *
- * Έλεγχος εγκυρότητας των δεδομένων των φορμών στην πλευρά του server.
- * Οι κανόνες είναι ίδιοι με αυτούς του assets/js/validation.js, αλλά ο
- * έλεγχος εδώ είναι ο τελικός, γιατί ο έλεγχος του browser μπορεί να
- * παρακαμφθεί (π.χ. αν απενεργοποιηθεί η JavaScript).
+ * Έλεγχος εγκυρότητας των φορμών στον server.
+ * Είναι ο τελικός έλεγχος, γιατί ο έλεγχος του browser μπορεί να παρακαμφθεί.
  */
 class Validator
 {
-    /** Κανονική έκφραση για username: 3-20 λατινικοί χαρακτήρες, αριθμοί ή _ */
+    /** 3-20 λατινικοί χαρακτήρες, αριθμοί ή _ */
     public const USERNAME_PATTERN = '/^[A-Za-z0-9_]{3,20}$/';
 
-    /** Ελάχιστο μήκος κωδικού */
     public const PASSWORD_MIN_LENGTH = 8;
 
     /**
@@ -25,37 +20,32 @@ class Validator
     {
         $errors = [];
 
-        // Username
         if ($data['username'] === '') {
             $errors['username'] = 'Συμπληρώστε όνομα χρήστη.';
         } elseif (!preg_match(self::USERNAME_PATTERN, $data['username'])) {
             $errors['username'] = 'Το όνομα χρήστη πρέπει να έχει 3-20 λατινικούς χαρακτήρες, αριθμούς ή _.';
         }
 
-        // Email
         if ($data['email'] === '') {
             $errors['email'] = 'Συμπληρώστε email.';
         } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL) || strlen($data['email']) > 120) {
             $errors['email'] = 'Το email δεν είναι έγκυρο.';
         }
 
-        // Password
         $passwordError = self::checkPassword($data['password']);
         if ($passwordError !== null) {
             $errors['password'] = $passwordError;
         }
 
-        // Επιβεβαίωση password
         if ($data['password_confirm'] !== $data['password']) {
             $errors['password_confirm'] = 'Οι κωδικοί δεν ταιριάζουν.';
         }
 
-        // Ρόλος
         if (!array_key_exists($data['role'], ROLE_OPTIONS)) {
             $errors['role'] = 'Επιλέξτε ρόλο.';
         }
 
-        // Ειδικός κωδικός εγγραφής: πρέπει να αντιστοιχεί στον ρόλο που επιλέχθηκε
+        // Ο ειδικός κωδικός πρέπει να αντιστοιχεί στον ρόλο που επιλέχθηκε
         if ($data['registration_code'] === '') {
             $errors['registration_code'] = 'Συμπληρώστε τον ειδικό κωδικό εγγραφής.';
         } elseif (!isset($errors['role'])) {

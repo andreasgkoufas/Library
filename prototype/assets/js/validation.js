@@ -1,21 +1,14 @@
 /**
- * validation.js
  * Έλεγχος εγκυρότητας των φορμών Εγγραφής και Σύνδεσης στον browser.
- *
- * Οι κανόνες είναι ίδιοι με αυτούς της κλάσης Validator (PHP).
- * Ο έλεγχος εδώ βοηθά τον χρήστη να διορθώσει τα λάθη πριν σταλεί η φόρμα.
- * Ο τελικός έλεγχος γίνεται πάντα στον server.
+ * Ίδιοι κανόνες με την κλάση Validator. Ο τελικός έλεγχος γίνεται στον server.
  */
 
-/** Κανόνες εγκυρότητας (ίδιοι με τον server) */
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_MIN_LENGTH = 8;
 
 /**
- * Κλάση που διαχειρίζεται τον έλεγχο μιας φόρμας.
- * Για κάθε πεδίο ορίζεται μια συνάρτηση ελέγχου που επιστρέφει
- * μήνυμα σφάλματος ή κενή συμβολοσειρά αν η τιμή είναι σωστή.
+ * Έλεγχος μιας φόρμας. Κάθε κανόνας επιστρέφει μήνυμα σφάλματος ή ''.
  */
 class FormValidator {
     /**
@@ -26,11 +19,9 @@ class FormValidator {
         this.form = form;
         this.rules = rules;
 
-        // Έλεγχος κατά την υποβολή
         this.form.addEventListener('submit', (event) => this.handleSubmit(event));
 
-        // Έλεγχος κάθε πεδίου όταν ο χρήστης φεύγει από αυτό (blur)
-        // και καθάρισμα του μηνύματος όταν ξαναγράφει (input)
+        // Έλεγχος στο blur, καθάρισμα του μηνύματος όταν ο χρήστης ξαναγράφει
         for (const fieldName of Object.keys(this.rules)) {
             for (const input of this.form.querySelectorAll(`[name="${fieldName}"]`)) {
                 input.addEventListener('blur', () => this.validateField(fieldName));
@@ -68,7 +59,6 @@ class FormValidator {
     }
 
     /**
-     * Καθαρίζει το μήνυμα σφάλματος ενός πεδίου.
      * @param {string} fieldName
      */
     clearError(fieldName) {
@@ -91,14 +81,12 @@ class FormValidator {
 }
 
 /**
- * Επιστρέφει την τιμή ενός πεδίου χωρίς κενά στην αρχή/τέλος.
  * @param {HTMLFormElement} form
  * @param {string} name
- * @returns {string}
+ * @returns {string} η τιμή του πεδίου χωρίς κενά
  */
 const valueOf = (form, name) => form.querySelector(`[name="${name}"]`).value.trim();
 
-/** Κανόνες της φόρμας Εγγραφής */
 const registerRules = {
     username: (form) => {
         const value = valueOf(form, 'username');
@@ -130,20 +118,15 @@ const registerRules = {
         const checked = form.querySelector('[name="role"]:checked');
         return checked === null ? 'Επιλέξτε ρόλο.' : '';
     },
-    // Ο browser ελέγχει μόνο ότι συμπληρώθηκε. Η αντιστοίχιση με τον ρόλο
-    // γίνεται μόνο στον server, ώστε οι κωδικοί να μη φαίνονται στη JavaScript.
+    // Η αντιστοίχιση κωδικού-ρόλου γίνεται μόνο στον server, για να μη φαίνονται οι κωδικοί
     registration_code: (form) => (valueOf(form, 'registration_code') === '' ? 'Συμπληρώστε τον ειδικό κωδικό εγγραφής.' : '')
 };
 
-/** Κανόνες της φόρμας Σύνδεσης */
 const loginRules = {
     email: registerRules.email,
     password: (form) => (form.querySelector('[name="password"]').value === '' ? 'Συμπληρώστε κωδικό.' : '')
 };
 
-/**
- * Ενεργοποιεί τον έλεγχο στη φόρμα που υπάρχει στη σελίδα.
- */
 function initValidation() {
     const registerForm = document.querySelector('#register-form');
     const loginForm = document.querySelector('#login-form');

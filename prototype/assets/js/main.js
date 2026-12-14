@@ -1,14 +1,5 @@
 /**
- * main.js
- * Κοινός κώδικας για όλες τις σελίδες: άνοιγμα/κλείσιμο του μενού
- * σε μικρές οθόνες (κινητό/tablet).
- *
- * Ο κώδικας τρέχει μετά τη φόρτωση του DOM (script με defer και
- * συμβάν DOMContentLoaded), ώστε να υπάρχουν τα στοιχεία της σελίδας.
- */
-
-/**
- * Συνδέει το κουμπί ☰ με το μενού που ελέγχει.
+ * Άνοιγμα/κλείσιμο του μενού ☰ σε μικρές οθόνες.
  */
 function initNavToggle() {
     const toggleButton = document.querySelector('.nav-toggle');
@@ -25,7 +16,6 @@ function initNavToggle() {
         toggleButton.setAttribute('aria-label', isOpen ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού');
     });
 
-    // Κλείσιμο του μενού όταν ο χρήστης επιλέξει έναν σύνδεσμο
     menu.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
             menu.classList.remove('open');

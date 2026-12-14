@@ -1,25 +1,19 @@
 <?php
 /**
- * Class Auth
- *
- * Διαχείριση PHP sessions, σύνδεσης/αποσύνδεσης και ελέγχου ρόλων (RBAC).
- * Όλες οι μέθοδοι είναι static, ώστε να καλούνται εύκολα από κάθε σελίδα,
- * π.χ. Auth::requireLogin().
+ * Sessions, σύνδεση/αποσύνδεση και έλεγχος ρόλων (RBAC).
  */
 class Auth
 {
     /**
-     * Ξεκινά (ή συνεχίζει) το session με ασφαλείς ρυθμίσεις cookie.
-     *
      * @return void
      */
     public static function startSession(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
             session_set_cookie_params([
-                'lifetime' => 0,          // το cookie λήγει όταν κλείσει ο browser
+                'lifetime' => 0,
                 'path'     => '/',
-                'httponly' => true,       // δεν είναι προσβάσιμο από JavaScript
+                'httponly' => true,       // όχι πρόσβαση από JavaScript
                 'samesite' => 'Lax',
             ]);
             session_start();
@@ -27,14 +21,14 @@ class Auth
     }
 
     /**
-     * Συνδέει τον χρήστη: δημιουργεί session με user_id, username, role_id.
+     * Αποθηκεύει στο session user_id, username, role_id.
      *
      * @param array $user Γραμμή του πίνακα users
      * @return void
      */
     public static function login(array $user): void
     {
-        // Νέο session id μετά τη σύνδεση (προστασία από session fixation)
+        // Προστασία από session fixation
         session_regenerate_id(true);
 
         $_SESSION['user_id']  = (int) $user['user_id'];
@@ -43,15 +37,12 @@ class Auth
     }
 
     /**
-     * Αποσυνδέει τον χρήστη και καταστρέφει πλήρως το session.
-     *
      * @return void
      */
     public static function logout(): void
     {
         $_SESSION = [];
 
-        // Διαγραφή του cookie του session από τον browser
         if (ini_get('session.use_cookies')) {
             $params = session_get_cookie_params();
             setcookie(session_name(), '', time() - 42000,
@@ -86,8 +77,6 @@ class Auth
     }
 
     /**
-     * Ελέγχει αν ο συνδεδεμένος χρήστης έχει κάποιον από τους ρόλους.
-     *
      * @param int[] $roleIds Επιτρεπόμενοι ρόλοι
      * @return bool
      */
@@ -97,8 +86,7 @@ class Auth
     }
 
     /**
-     * Προστατεύει μια σελίδα: αν δεν υπάρχει ενεργό session,
-     * ανακατευθύνει στη σελίδα σύνδεσης και σταματά την εκτέλεση.
+     * Χωρίς ενεργό session ανακατευθύνει στη σελίδα σύνδεσης.
      *
      * @return void
      */

@@ -1,16 +1,10 @@
 <?php
 /**
- * Κοινό dashboard της εφαρμογής.
- *
- * - Προσβάσιμο μόνο σε συνδεδεμένους χρήστες (αλλιώς ανακατεύθυνση στη σύνδεση).
- * - Το μενού εξαρτάται από τον ρόλο του χρήστη (Μέλος / Βιβλιοθηκονόμος).
- * - Η σελίδα επιλέγεται με την παράμετρο ?page=..., π.χ. dashboard.php?page=catalog
- * - Αν ο χρήστης ζητήσει σελίδα άλλου ρόλου, εμφανίζεται "Forbidden Action".
+ * Κοινό dashboard. Η σελίδα επιλέγεται με ?page=... και ελέγχεται ο ρόλος του χρήστη.
  */
 require_once __DIR__ . '/includes/bootstrap.php';
 require_once __DIR__ . '/includes/pages.php';
 
-// 1. Έλεγχος σύνδεσης
 Auth::requireLogin();
 
 $roleId   = Auth::roleId();
@@ -18,7 +12,7 @@ $menu     = menuForRole($roleId);
 $pageKey  = $_GET['page'] ?? 'home';
 $status   = 'ok';        // ok | forbidden | not-found
 
-// 2. Έλεγχος ύπαρξης σελίδας και δικαιωμάτων (RBAC)
+// Έλεγχος δικαιωμάτων πρόσβασης (RBAC)
 if (!array_key_exists($pageKey, DASHBOARD_PAGES)) {
     $status = 'not-found';
     http_response_code(404);
@@ -40,7 +34,6 @@ $pageTitle = $status === 'ok' ? DASHBOARD_PAGES[$pageKey]['title'] : 'Forbidden 
 </head>
 <body class="dashboard-body">
 <div class="dashboard">
-    <!-- Πλαϊνό μενού -->
     <aside class="sidebar">
         <div class="sidebar-top">
             <a href="index.php" class="brand brand-small">
@@ -65,7 +58,6 @@ $pageTitle = $status === 'ok' ? DASHBOARD_PAGES[$pageKey]['title'] : 'Forbidden 
         </nav>
     </aside>
 
-    <!-- Κύριο περιεχόμενο -->
     <div class="dashboard-main">
         <header class="topbar">
             <h1><?= e($pageTitle) ?></h1>
